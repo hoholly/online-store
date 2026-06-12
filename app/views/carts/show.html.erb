@@ -1,0 +1,7 @@
+<ul>
+  <% @cart.cartitems.each do |item| %>
+    <li><%= item.product.name %> - <%= item.quantity %> - <%= item.product.price %></li>   <%# get and display product name %>
+  <% end %>
+</ul>
+
+Total Price: <%= @cart.total_price %>

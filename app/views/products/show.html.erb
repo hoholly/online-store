@@ -1,0 +1,21 @@
+<%= render @product %>
+
+<div>
+  <%= link_to "Edit this product", edit_product_path(@product) %> |
+  <%= link_to "Back to products", products_path %>
+
+  <%= button_to "Destroy this product", @product, method: :delete %>
+</div>
+
+<hr>
+
+<h3>Reviews</h3>
+<% @product.reviews.each do |review| %>
+  <%= render partial: "reviews/review", locals: { review: review } %>
+<% end %>
+
+<%# only user see the review form %>
+<% if !current_user.admin %>
+  <h3>Write a Review</h3>
+  <%= render partial: "reviews/form", locals: { review: @review } %>
+<% end %>

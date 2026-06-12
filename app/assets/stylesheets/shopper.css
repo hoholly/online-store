@@ -1,0 +1,18 @@
+.shopper
+{
+    .product-row 
+    {
+        display: flex;
+        gap: 2rem;
+        padding: 1rem;
+    }
+
+    .product-image 
+    {
+        width: 200px;
+        height: 250px;
+        object-fit: cover;
+        float: left;
+        margin-right: 3rem;
+    }
+}

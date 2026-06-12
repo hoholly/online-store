@@ -1,0 +1,19 @@
+<% content_for :title, "Orders" %>
+
+<h1>Orders</h1>
+
+<div id="orders">
+
+  <% @orders.each do |order| %>
+    <%= render order %>
+    <p>
+      <%= link_to "Show this order", order %>
+    </p>
+  <% end %>
+</div>
+
+<% if current_user.admin %>
+  <%= link_to "Back to product", products_path %>
+<% else %>
+  <%= link_to "Back to shopping", shopper_path %>
+<% end %>

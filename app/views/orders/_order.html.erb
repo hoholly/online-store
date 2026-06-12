@@ -1,0 +1,31 @@
+<div id="<%= dom_id order %>">
+  <div>
+    <strong>Name:</strong>
+    <%= order.name %>
+  </div>
+
+  <div>
+    <strong>Address:</strong>
+    <%= order.address %>
+  </div>
+
+  <div>
+    <strong>Email:</strong>
+    <%= order.email %>
+  </div>
+
+  <div>
+    <strong>Paytype:</strong>
+    <%= order.paytype %>
+  </div>
+
+  <div>
+    <strong>Items:</strong>
+    <ul>
+      <% order.cartitems.each do |item| %>
+        <li><%= item.product.name %> x <%= item.quantity %></li>
+      <% end %>
+    </ul>
+  </div>
+
+</div>

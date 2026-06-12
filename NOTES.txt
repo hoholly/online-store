@@ -1,0 +1,23 @@
+ - UsersController — manages the user as a resource (sign up, and in future things like 
+  profile, delete account)
+
+- SessionsController — manages logging in and out, which isn't really about the user record itself
+  but about the session (who is currently active in the browser)
+  temporary = no model needed
+
+Think of it this way: a user account exists permanently in the database, but a session is just
+temporary — it starts when you log in and ends when you log out.
+
+*
+
+When to create controller, model, view, or the whole thing with scaffold?
+- Model only — when you need to store data but don't need a dedicated page for it (e.g. Cartitem)
+- Controller + View only — when you need pages/actions but no database table (e.g. SessionsController no model needed)
+- Full scaffold — when you need the full CRUD (create, read, update, delete) with pages for everything
+  (e.g. Product, Order)
+
+The key question to ask yourself is: 
+Does this thing need to be saved to the database? 
+yes --> you need a model
+Does it need its own pages? 
+yes --> you need a controller and views

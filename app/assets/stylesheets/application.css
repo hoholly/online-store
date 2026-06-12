@@ -1,0 +1,141 @@
+/*
+ * This is a manifest file that'll be compiled into application.css.
+ *
+ * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
+ * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
+ * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
+ * depending on specificity.
+ *
+ * Consider organizing styles into separate files for maintainability.
+ */
+
+body
+{
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+}
+
+h1 { font-size: 2rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.2rem; }
+
+#banner
+{
+    background: #5C4A9E;
+    color: white;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+#banner img
+{
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+#columns 
+{
+    display: flex;
+}
+
+#side
+{
+    width: 250px;
+    background: #D1C4E9;
+    color: #4a4a4a;
+    padding: 1rem;
+    font-size: 0.9rem;
+}
+
+#main
+{
+    flex: 1;
+    padding: 1rem;
+}
+
+#auth-links
+{
+    margin-left: auto;  /* push auth links to the right without affecting other banner items */
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+#auth-links form
+{
+    display: inline;
+}
+
+#cart-item
+{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.3rem;
+    list-style: none;
+    margin-bottom: 0.5rem;
+    background: white;
+    border-radius: 8px;
+    padding: 0.4rem 0.6rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+#cart-item-list
+{
+    padding: 0;
+    margin: 0;
+}
+
+/* global button style */
+button, input[type="submit"]
+{
+    background: #9575CD;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 0.4rem 0.8rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 0 #6a3fb5;
+    transform: translateY(0);
+    transition: all 0.1s ease;
+    margin: 0.3rem 0rem;
+}
+
+button:hover, input[type="submit"]:hover
+{
+    background: #7E57C2;
+    box-shadow: 0 2px 0 #6a3fb5;
+    transform: translateY(2px);
+}
+
+button:active, input[type="submit"]:active
+{
+    box-shadow: none;
+    transform: translateY(4px);
+}
+
+/* global link style */
+a
+{
+    color: #7E57C2;
+    text-decoration: none;
+}
+
+a:hover
+{
+    text-decoration: underline;
+}
+
+/* banner links and buttons should be white */
+#banner a, #auth-links button
+{
+    color: white;
+    background: rgba(255,255,255,0.2);
+    border-radius: 6px;
+    padding: 0.3rem 0.7rem;
+}

@@ -1,0 +1,20 @@
+<h1> Product Catalog </h1>
+<hr>
+
+<% @allproducts.each do |product| %>
+    <div class="product-row">
+        <% if product.image.attached? %>
+            <%= image_tag(product.image, class: "product-image") %>
+        <% end %>
+
+        <div class="product-text">
+            <h2><%= product.name %></h2>
+            <%# preserve line breaks entered by the seller %>
+            <%= simple_format(product.description) %>
+            <%= product.price %><br>
+            <%= link_to('Product Details', shopper_product_path(id: product.id)) %>
+            <%= button_to('Add to Cart', cartitems_path(product_id: product.id)) %>
+        </div>
+    </div>
+    <hr>
+<% end %>

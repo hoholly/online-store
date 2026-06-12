@@ -1,0 +1,19 @@
+<div id="<%= dom_id cart %>">
+<ul id="cart-item-list">
+  <% @cart.cartitems.each do |item| %>
+    <li id="cart-item">
+      <span><%= item.product.name %></span>
+      <div style="display: flex; align-items: center; gap: 0.2rem;">
+        <%= button_to "-", cartitem_path(item), method: :patch, params: { decrease: true } %>
+        <%= item.quantity %>
+        <%= button_to "+", cartitem_path(item), method: :patch, params: { increase: true } %>
+        <%= button_to "x", cartitem_path(item), method: :delete %>
+      </div>
+    </li>
+  <% end %>
+</ul>
+
+<strong style="font-size: 1rem; color: #5C4A9E;">Total: <%= @cart.total_price %></strong>
+</div>
+
+<%= button_to('Check Out', new_order_path, method: :get) %>

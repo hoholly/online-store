@@ -1,0 +1,26 @@
+<% if @product.image.attached? %>
+  <%= image_tag(@product.image, class: "product-image") %>
+<% end %>
+
+<h2><%= @product.name %></h2>
+<%# preserve line breaks entered by the seller %>
+<%= simple_format(@product.description) %>
+<p><strong>Price:</strong> <%= @product.price %></p>
+<p><strong>Average Rating:</strong> <%= @product.average_rating&.round(1) || "No reviews yet" %></p>
+
+<%= button_to "Add to Cart", cartitems_path(product_id: @product.id) %>
+<%= link_to "Back to catalog", shopper_path %>
+
+<hr>
+
+<h3>Reviews</h3>
+<% @product.reviews.each do |review| %>
+  <%= render partial: "reviews/review", locals: { review: review } %>
+<% end %>
+
+<% if logged_in? %>
+  <h3>Write a Review</h3>
+  <%= render partial: "reviews/form", locals: { review: @review } %>
+<% else %>
+  <p><%= link_to "Log in", login_path %> to write a review.</p>
+<% end %>
